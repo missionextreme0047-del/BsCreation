@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:name=".BsCreationApp"
+        android:allowBackup="false"
+        android:label="BsCreation"
+        android:usesCleartextTraffic="false"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".service.ProfileExecutionService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- 8 Isolated Multi-Process Browser Worker Slots -->
+        <service android:name=".ipc.ProfileWorkerSlot1Service" android:exported="false" android:process=":browser_slot_1" />
+        <service android:name=".ipc.ProfileWorkerSlot2Service" android:exported="false" android:process=":browser_slot_2" />
+        <service android:name=".ipc.ProfileWorkerSlot3Service" android:exported="false" android:process=":browser_slot_3" />
+        <service android:name=".ipc.ProfileWorkerSlot4Service" android:exported="false" android:process=":browser_slot_4" />
+        <service android:name=".ipc.ProfileWorkerSlot5Service" android:exported="false" android:process=":browser_slot_5" />
+        <service android:name=".ipc.ProfileWorkerSlot6Service" android:exported="false" android:process=":browser_slot_6" />
+        <service android:name=".ipc.ProfileWorkerSlot7Service" android:exported="false" android:process=":browser_slot_7" />
+        <service android:name=".ipc.ProfileWorkerSlot8Service" android:exported="false" android:process=":browser_slot_8" />
+    </application>
+</manifest>
